@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Target Shooter</title>
+  <style>
+    body {
+      background:#222;
+      color:white;
+      text-align:center;
+      font-family:Arial;
+    }
+    .target {
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      background:red;
+      position:absolute;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Target Shooter</h1>
+<p>Score: <span id="score">0</span></p>
+<p>Time: <span id="time">30</span></p>
+
+<script>
+let score = 0;
+let time = 30;
+
+function spawnTarget(){
+  const t = document.createElement("div");
+  t.className = "target";
+  t.style.left = Math.random()*80 + "%";
+  t.style.top = Math.random()*70 + "%";
+
+  t.onclick = () => {
+    score++;
+    document.getElementById("score").innerText = score;
+    t.remove();
+  };
+
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1500);
+}
+
+setInterval(spawnTarget, 700);
+
+const timer = setInterval(() => {
+  time--;
+  document.getElementById("time").innerText = time;
+  if (time === 0){
+    clearInterval(timer);
+    alert("Time up! Score: " + score);
+  }
+},1000);
+</script>
+
+</body>
+</html>

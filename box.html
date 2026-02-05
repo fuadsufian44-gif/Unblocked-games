@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Click the Box</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #111;
+      color: white;
+    }
+    #box {
+      width: 80px;
+      height: 80px;
+      background: red;
+      position: absolute;
+      display: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Click the Box</h1>
+<p>Score: <span id="score">0</span></p>
+<p>Time left: <span id="time">30</span>s</p>
+
+<div id="box"></div>
+
+<script>
+  let score = 0;
+  let time = 30;
+  const box = document.getElementById("box");
+
+  function moveBox() {
+    box.style.left = Math.random() * 80 + "%";
+    box.style.top = Math.random() * 60 + "%";
+    box.style.display = "block";
+  }
+
+  box.onclick = () => {
+    score++;
+    document.getElementById("score").innerText = score;
+    moveBox();
+  };
+
+  moveBox();
+
+  const timer = setInterval(() => {
+    time--;
+    document.getElementById("time").innerText = time;
+    if (time === 0) {
+      clearInterval(timer);
+      box.style.display = "none";
+      alert("Game over! Score: " + score);
+    }
+  }, 1000);
+</script>
+
+</body>
+</html>
